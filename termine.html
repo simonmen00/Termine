@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Termine zum Schützenfest 2026</title>
+    <style>
+        :root {
+            --primary-dark: #1b5e20;
+            --primary-light: #4c8c4a;
+            --bg-color: #f1f8e9;
+            --card-bg: #ffffff;
+            --text-dark: #333333;
+            --text-muted: #666666;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 20px 15px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+
+        h1 { margin: 0; font-size: 1.5rem; }
+        p.subtitle { margin: 5px 0 0 0; font-size: 0.9rem; opacity: 0.9; }
+
+        .container {
+            max-width: 600px;
+            margin: 20px auto;
+            padding: 0 15px;
+        }
+
+        /* Checkbox Styling */
+        input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            accent-color: var(--primary-dark);
+            cursor: pointer;
+            margin-top: 2px;
+        }
+
+        /* Alle Auswählen Container */
+        .select-all-card {
+            background: var(--card-bg);
+            padding: 15px;
+            margin-bottom: 25px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+        }
+
+        .select-all-card label {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+        }
+
+        /* Event Liste / Vorschau */
+        .event-card {
+            background: var(--card-bg);
+            border-left: 6px solid var(--primary-dark);
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .event-card:hover {
+            background-color: #fafafa;
+        }
+
+        .event-content {
+            flex: 1;
+        }
+
+        .event-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+
+        .event-detail {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .event-detail span.icon {
+            margin-right: 8px;
+        }
+
+        /* Download Button */
+        .btn {
+            display: block;
+            width: 100%;
+            background-color: var(--primary-dark);
+            color: white;
+            text-align: center;
+            padding: 16px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: background-color 0.3s;
+            margin-top: 30px;
+            margin-bottom: 40px;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-light);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Schützenfest 2026</h1>
+        <p class="subtitle">Wähle deine Termine für den Kalender</p>
+    </header>
+
+    <div class="container">
+
+        <div class="select-all-card">
+            <label>
+                <input type="checkbox" id="selectAll" checked>
+                Alle Termine auswählen / abwählen
+            </label>
+        </div>
+        
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-1" checked>
+            <div class="event-content">
+                <div class="event-title">Marschierenüben</div>
+                <div class="event-detail"><span class="icon">📅</span> 05.07.2026, 11:00 - 23:59 Uhr</div>
+                <div class="event-detail"><span class="icon">📍</span> Hof Krumme</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-2" checked>
+            <div class="event-content">
+                <div class="event-title">Verteilen der Einladungen</div>
+                <div class="event-detail"><span class="icon">📅</span> 10.07.2026, ab 10:00 Uhr</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-3" checked>
+            <div class="event-content">
+                <div class="event-title">Waldfegen (Vogelstange) 1/5</div>
+                <div class="event-detail"><span class="icon">📅</span> 08.07.2026, 18:00 - 23:59 Uhr</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-4" checked>
+            <div class="event-content">
+                <div class="event-title">Waldfegen (Vogelstange) 2/5</div>
+                <div class="event-detail"><span class="icon">📅</span> 15.07.2026, 18:00 - 23:59 Uhr</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-5" checked>
+            <div class="event-content">
+                <div class="event-title">Waldfegen (Vogelstange) 3/5</div>
+                <div class="event-detail"><span class="icon">📅</span> 22.07.2026, 18:00 - 23:59 Uhr</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-6" checked>
+            <div class="event-content">
+                <div class="event-title">Waldfegen (Vogelstange) 4/5</div>
+                <div class="event-detail"><span class="icon">📅</span> 29.07.2026, 18:00 - 23:59 Uhr</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-7" checked>
+            <div class="event-content">
+                <div class="event-title">Waldfegen (Vogelstange) 5/5</div>
+                <div class="event-detail"><span class="icon">📅</span> 05.08.2026, 18:00 - 23:59 Uhr</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-8" checked>
+            <div class="event-content">
+                <div class="event-title">Knubbenschießen</div>
+                <div class="event-detail"><span class="icon">📅</span> 08.08.2026, 15:00 - 23:59 Uhr</div>
+                <div class="event-detail"><span class="icon">📍</span> Vogelstange</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-9" checked>
+            <div class="event-content">
+                <div class="event-title">Aufräumen</div>
+                <div class="event-detail"><span class="icon">📅</span> 09.08.2026, 11:00 - 23:59 Uhr</div>
+                <div class="event-detail"><span class="icon">📍</span> Vogelstange</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-10" checked>
+            <div class="event-content">
+                <div class="event-title">Röschen machen & Kirche schmücken</div>
+                <div class="event-detail"><span class="icon">📅</span> 11.08.2026, 19:00 - 23:59 Uhr</div>
+                <div class="event-detail"><span class="icon">📍</span> Domhotel</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-11" checked>
+            <div class="event-content">
+                <div class="event-title">Fähnchen aufhängen</div>
+                <div class="event-detail"><span class="icon">📅</span> 12.08.2026, 17:00 - 23:59 Uhr</div>
+                <div class="event-detail"><span class="icon">📍</span> Treffen bei den Wurstaufholern</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-12" checked>
+            <div class="event-content">
+                <div class="event-title">Zelt schmücken</div>
+                <div class="event-detail"><span class="icon">📅</span> 13.08.2026, 10:00 - 23:59 Uhr</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-13" checked>
+            <div class="event-content">
+                <div class="event-title">Gemütliches Beisammensein</div>
+                <div class="event-detail"><span class="icon">📅</span> 13.08.2026, 18:00 - 23:59 Uhr</div>
+                <div class="event-detail"><span class="icon">📍</span> Festzelt</div>
+            </div>
+        </label>
+        
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-14" checked>
+            <div class="event-content">
+                <div class="event-title">Vorstandssitzung</div>
+                <div class="event-detail"><span class="icon">📅</span> 14.08.2026, 09:00 - 11:00 Uhr</div>
+                <div class="event-detail"><span class="icon">📍</span> Hofstraße (Michael Beeke)</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-15" checked>
+            <div class="event-content">
+                <div class="event-title">Zeltabnahme & Ehrungen</div>
+                <div class="event-detail"><span class="icon">📅</span> 14.08.2026, 11:00 - 13:00 Uhr</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-16" checked>
+            <div class="event-content">
+                <div class="event-title">Offiziers- und Gruppenführerversammlung</div>
+                <div class="event-detail"><span class="icon">📅</span> 14.08.2026, 14:00 - 16:00 Uhr</div>
+                <div class="event-detail"><span class="icon">📍</span> Festzelt</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-17" checked>
+            <div class="event-content">
+                <div class="event-title">Schützenfest (Beginn)</div>
+                <div class="event-detail"><span class="icon">📅</span> 14.08.2026, 15:00 - 17:00 Uhr</div>
+                <div class="event-detail"><span class="icon">📍</span> Festzelt, Vogelstange, Kirche</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-18" checked>
+            <div class="event-content">
+                <div class="event-title">Gemeinsames Frühstücken VOG</div>
+                <div class="event-detail"><span class="icon">📅</span> 16.08.2026, 08:00 - 10:00 Uhr</div>
+                <div class="event-detail"><span class="icon">📍</span> Domhotel</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-19" checked>
+            <div class="event-content">
+                <div class="event-title">Pfannkuchen essen</div>
+                <div class="event-detail"><span class="icon">📅</span> 17.08.2026, 11:00 - 23:59 Uhr</div>
+                <div class="event-detail"><span class="icon">📍</span> Vogelstange (bei schlechtem Wetter Hof Weghake)</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-20" checked>
+            <div class="event-content">
+                <div class="event-title">Fähnchen abhängen</div>
+                <div class="event-detail"><span class="icon">📅</span> 18.08.2026, 17:00 - 23:59 Uhr</div>
+                <div class="event-detail"><span class="icon">📍</span> Treffen bei den Wurstaufholern</div>
+            </div>
+        </label>
+
+        <label class="event-card">
+            <input type="checkbox" class="event-cb" value="evt-21" checked>
+            <div class="event-content">
+                <div class="event-title">Vogelstange aufräumen</div>
+                <div class="event-detail"><span class="icon">📅</span> 19.08.2026, 18:00 - 23:59 Uhr</div>
+                <div class="event-detail"><span class="icon">📍</span> Vogelstange</div>
+            </div>
+        </label>
+
+        <button class="btn" id="downloadIcs">📅 Ausgewählte Termine exportieren (.ics)</button>
+
+    </div>
+
+    <script>
+        // Mapping der Checkbox-Werte zu den tatsächlichen ICS-Blöcken
+        const icsDataMap = {
+            "evt-1": "BEGIN:VEVENT\nSUMMARY:Marschierenüben\nDTSTART:20260705T090000Z\nDTEND:20260705T215900Z\nLOCATION:Hof Krumme\nEND:VEVENT",
+            "evt-2": "BEGIN:VEVENT\nSUMMARY:Verteilen der Einladungen an die Schützen\nDTSTART:20260710T080000Z\nDTEND:20260710T215900Z\nEND:VEVENT",
+            "evt-3": "BEGIN:VEVENT\nSUMMARY:Waldfegen (Vogelstange) 1/5\nDTSTART:20260708T160000Z\nDTEND:20260708T215900Z\nDESCRIPTION:Bekanntmachung/ Einladung durch die Presse.\nEND:VEVENT",
+            "evt-4": "BEGIN:VEVENT\nSUMMARY:Waldfegen (Vogelstange) 2/5\nDTSTART:20260715T160000Z\nDTEND:20260715T215900Z\nEND:VEVENT",
+            "evt-5": "BEGIN:VEVENT\nSUMMARY:Waldfegen (Vogelstange) 3/5\nDTSTART:20260722T160000Z\nDTEND:20260722T215900Z\nEND:VEVENT",
+            "evt-6": "BEGIN:VEVENT\nSUMMARY:Waldfegen (Vogelstange) 4/5\nDTSTART:20260729T160000Z\nDTEND:20260729T215900Z\nEND:VEVENT",
+            "evt-7": "BEGIN:VEVENT\nSUMMARY:Waldfegen (Vogelstange) 5/5\nDTSTART:20260805T160000Z\nDTEND:20260805T215900Z\nEND:VEVENT",
+            "evt-8": "BEGIN:VEVENT\nSUMMARY:Knubbenschießen\nDTSTART:20260808T130000Z\nDTEND:20260808T215900Z\nLOCATION:Vogelstange\nEND:VEVENT",
+            "evt-9": "BEGIN:VEVENT\nSUMMARY:Aufräumen\nDTSTART:20260809T090000Z\nDTEND:20260809T215900Z\nLOCATION:Vogelstange\nEND:VEVENT",
+            "evt-10": "BEGIN:VEVENT\nSUMMARY:Röschen machen\nDTSTART:20260811T170000Z\nDTEND:20260811T215900Z\nLOCATION:Domhotel\nDESCRIPTION:Zeitgleich findet auch das Schmücken der Kirche statt und es werden die Fahnen am Kirchturm ausgehangen\nEND:VEVENT",
+            "evt-11": "BEGIN:VEVENT\nSUMMARY:Fähnchen aufhängen\nDTSTART:20260812T150000Z\nDTEND:20260812T215900Z\nLOCATION:Treffen bei den Wurstaufholern\nDESCRIPTION:bringt möglichst viele lange Leitern mit\\; Abschluss im Brauhaus auf dem Museumshof\nEND:VEVENT",
+            "evt-12": "BEGIN:VEVENT\nSUMMARY:Zelt schmücken\nDTSTART:20260813T080000Z\nDTEND:20260813T215900Z\nDESCRIPTION:Birkengrün holen\\, Karnevalshalle Krone holen usw.\nEND:VEVENT",
+            "evt-13": "BEGIN:VEVENT\nSUMMARY:Gemütliches Beisammensein\nDTSTART:20260813T160000Z\nDTEND:20260813T215900Z\nLOCATION:Festzelt\nDESCRIPTION:gemütliches Beisammensein im Festzelt mit allen Aktiven\\, deren Frauen\\, bzw. Freundinnen und die Nachbarschaften der Throngemeinschaft. Ausgabe der Gewehre und Krawatten an Neuschützen. Abrechnung der Barzahler aus den einzelnen Gebieten.\nEND:VEVENT",
+            "evt-14": "BEGIN:VEVENT\nSUMMARY:Vorstandssitzung\nDTSTART:20260814T070000Z\nDTEND:20260814T090000Z\nLOCATION:Treffen beim Vorstandsmitglied Michael Beeke an der Hofstraße.\nDESCRIPTION:anschl. Blumen zur Vogelstange bringen.\nEND:VEVENT",
+            "evt-15": "BEGIN:VEVENT\nSUMMARY:Zeltabnahme\nDTSTART:20260814T090000Z\nDTEND:20260814T110000Z\nDESCRIPTION:Ab 11.00 Uhr finden die Ehrungen statt und um ca. 12.30 Uhr beginnt das Mittagessen.\nEND:VEVENT",
+            "evt-16": "BEGIN:VEVENT\nSUMMARY:Offiziers- und Gruppenführerversammlung\nDTSTART:20260814T120000Z\nDTEND:20260814T140000Z\nLOCATION:Festzelt\nDESCRIPTION:nach dem Mittagessen im Festzelt. Ausgabe der Dienstpläne\\, Zahlung der Fehl- und Strafgelder\\, letzte Anweisungen\nEND:VEVENT",
+            "evt-17": "BEGIN:VEVENT\nSUMMARY:Schützenfest\nDTSTART:20260814T130000Z\nDTEND:20260814T150000Z\nLOCATION:Festzelt\\, Vogelstange\\, Kirche\nEND:VEVENT",
+            "evt-18": "BEGIN:VEVENT\nSUMMARY:Gemeinsames Frühstücken VOG\nDTSTART:20260816T060000Z\nDTEND:20260816T080000Z\nLOCATION:Domhotel\nEND:VEVENT",
+            "evt-19": "BEGIN:VEVENT\nSUMMARY:Pfannkuchen essen\nDTSTART:20260817T090000Z\nDTEND:20260817T215900Z\nLOCATION:Vogelstange\\; bei schlechtem Wetter Hof Weghake\nEND:VEVENT",
+            "evt-20": "BEGIN:VEVENT\nSUMMARY:Fähnchen abhängen\nDTSTART:20260818T150000Z\nDTEND:20260818T215900Z\nLOCATION:Treffen bei den Wurstaufholern\nDESCRIPTION:bringt möglichst viele lange Leitern mit Abschluss bei Herbert Schlüter\nEND:VEVENT",
+            "evt-21": "BEGIN:VEVENT\nSUMMARY:Vogelstange aufräumen\nDTSTART:20260819T160000Z\nDTEND:20260819T215900Z\nLOCATION:Vogelstange\nEND:VEVENT"
+        };
+
+        const selectAllCb = document.getElementById('selectAll');
+        const eventCbs = document.querySelectorAll('.event-cb');
+
+        // Logik für den "Alle Auswählen" Button
+        selectAllCb.addEventListener('change', (e) => {
+            eventCbs.forEach(cb => cb.checked = e.target.checked);
+        });
+
+        // Logik für die einzelnen Event-Checkboxen (Aktualisiert den "Alle" Button)
+        eventCbs.forEach(cb => {
+            cb.addEventListener('change', () => {
+                const allChecked = Array.from(eventCbs).every(c => c.checked);
+                const someChecked = Array.from(eventCbs).some(c => c.checked);
+                selectAllCb.checked = allChecked;
+                selectAllCb.indeterminate = someChecked && !allChecked;
+            });
+        });
+
+        // Generierung der ICS Datei basierend auf der Auswahl
+        document.getElementById('downloadIcs').addEventListener('click', function() {
+            const checkedBoxes = document.querySelectorAll('.event-cb:checked');
+            
+            if(checkedBoxes.length === 0) {
+                alert("Bitte wähle mindestens einen Termin aus, um den Kalender zu exportieren.");
+                return;
+            }
+
+            let icsContent = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Schuetzenfest 2026//DE\nCALSCALE:GREGORIAN\n";
+            
+            checkedBoxes.forEach(cb => {
+                icsContent += icsDataMap[cb.value] + "\n";
+            });
+            
+            icsContent += "END:VCALENDAR";
+
+            // Formatierung für Kalenderprogramme
+            const formattedIcs = icsContent.replace(/\n/g, "\r\n");
+            const blob = new Blob([formattedIcs], { type: 'text/calendar;charset=utf-8' });
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = 'Schuetzenfest_2026_Termine.ics';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        });
+    </script>
+</body>
+</html>
